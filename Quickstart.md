@@ -1,4 +1,4 @@
-## Quickstart
+On Ubuntu 18.04
 
 **Download the releases and run the server**
 ```
