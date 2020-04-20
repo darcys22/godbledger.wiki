@@ -9,7 +9,7 @@ $ ln -s godbledger-linux-x64-v0.2.0 ~/godbledger
 $ ~/godbledger/godbledger init
 $ ~/godbledger/godbledger
 ```
-This will start the server running a sqlite database backend. Init will create a config file in `~/.ledger` and the sqlite file will be contained in `~/.ledger/ledgerdata`.
+This will start the server running a sqlite database backend. `godbledger init` will create a config file in `~/.ledger` and the sqlite file will be in `~/.ledger/ledgerdata`.
 
 **Send transactions to the server**
 This needs to be run in a separate terminal with the GoDBLedger server running. `ledger_cli` will communicate with the running `godbledger`
