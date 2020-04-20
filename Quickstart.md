@@ -1,26 +1,54 @@
 ## Quickstart
 
-TODO(sean)
-
-### From Releases
 **Download the releases and run the server**
 ```
-wget https://github.com/darcys22/godbledger/releases/download/0.2.0/godbledger-linux-x64-v0.2.0.tar.gz
-tar -xvzf godbledger-linux-x64-v0.0.2.tar.gz 
-ln -s godbledger-linux-x64-v0.2.0 ~/godbledger
+$ wget https://github.com/darcys22/godbledger/releases/download/0.2.0/godbledger-linux-x64-v0.2.0.tar.gz
+$ tar -xvzf godbledger-linux-x64-v0.0.2.tar.gz 
+$ ln -s godbledger-linux-x64-v0.2.0 ~/godbledger
 
-~/godbledger/godbledger init
-~/godbledger/godbledger
+$ ~/godbledger/godbledger init
+$ ~/godbledger/godbledger
 ```
-This will start the server running a sqlite database backend. This will utilise a config file in ~/.ledger and the sqlite file will be contained in ledgerdata.
+This will start the server running a sqlite database backend. Init will create a config file in `~/.ledger` and the sqlite file will be contained in `~/.ledger/ledgerdata`.
 
-** Send transactions to the server**
+**Send transactions to the server**
 ```
-~/godbledger/ledger_cli single
-```
-This will send an example transaction to the server. If all goes well you should have a transaction in your database now for a 7500 expense and decreasing the bank account also by 7500
+$ ~/godbledger/ledger_cli journal
+Journal Entry Wizard
+--------------------
+Enter the date (yyyy-mm-dd): 2019-06-30
+Enter the Journal Descripion: Get Money Get Paid!
 
-To view this transaction run
+Line item #1
+Enter the line Descripion: Income is good yo 
+Enter the Account: Revenue:Sales
+Enter the Amount: -1000
+Would you like to enter more line items? (n to stop): 
+
+Line item #2
+Enter the line Descripion: Cash is better
+Enter the Account: Asset:Cash
+Enter the Amount: 1000
+Would you like to enter more line items? (n to stop): n
+
+
+&{Get Money Get Paid!
+ 2019-06-30 00:00:00 +0000 UTC [{Revenue:Sales
+ Income is good yo
+ -1000/1} {Asset:Cash
+ Cash is better
+ 1000/1}] stuff}
 ```
-~/godbledger/reporter trialbalance
+This will send an example transaction to the server. If all goes well you should have a transaction in your database now for 1000 income and increasing the cash account also by 1000
+
+**To view this transaction run**
+```
+$ ~/godbledger/reporter trialbalance
+
+     ACCOUNT    | BALANCE AT 20 FEBRUARY 2020
+----------------+------------------------------
+  Asset:Cash    |                        1000
+                |
+  Revenue:Sales |                       -1000
+                |
 ```
