@@ -12,6 +12,7 @@ $ ~/godbledger/godbledger
 This will start the server running a sqlite database backend. Init will create a config file in `~/.ledger` and the sqlite file will be contained in `~/.ledger/ledgerdata`.
 
 **Send transactions to the server**
+This needs to be run in a separate terminal with the GoDBLedger server running. `ledger_cli` will communicate with the running `godbledger`
 ```
 $ ~/godbledger/ledger_cli journal
 Journal Entry Wizard
