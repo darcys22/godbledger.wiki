@@ -1,6 +1,6 @@
 On Ubuntu 18.04
 
-**Download the releases and run the server**
+**Download the latest release and run the server**
 ```
 $ wget https://github.com/darcys22/godbledger/releases/download/0.2.0/godbledger-linux-x64-v0.2.0.tar.gz
 $ tar -xvzf godbledger-linux-x64-v0.2.0.tar.gz 
