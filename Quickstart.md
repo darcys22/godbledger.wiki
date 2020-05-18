@@ -14,6 +14,15 @@ This will start the server running a sqlite database backend. `godbledger init` 
 
 **Send transactions to the server**
 This needs to be run in a separate terminal with the GoDBLedger server running. `ledger_cli` will communicate with the running `godbledger`
+
+There are several ways to do so:
+
+*Using JSON*
+```
+$ ledger_cli jsonjournal '{"Payee":"Darcy Financial","Date":"2019-06-30T00:00:00Z","AccountChanges":[{"Name":"Asset:Cash","Description":"Cash is better","Balance":"100"},{"Name":"Revenue:Sales","Description":"Income is good yo","Balance":"-100"}],"Signature":"anythingHereCurrently"}'
+```
+
+*Using the Wizard*
 ```
 $ ~/godbledger/ledger_cli journal
 Journal Entry Wizard
