@@ -13,12 +13,9 @@ You can of course run the GoDBLedger software on any operating system that you c
 - [New User Guide](#new-user-guide)
     - Step 1 [Server](#step-1-get-a-server)
     - Step 2 [Server Prep](#step-2-prepare-your-server)
-    - Step 3 [Loki Launcher](#step-3-loki-launcher)
+    - Step 3 [Download Binaries](#step-3-download-binaries)
     - Step 4 [Service File](#step-4-loki-launcher-as-a-system-service)
-    - Step 5 [Open a Loki Wallet](#step-5-wallet)
-    - Step 6 [Register Node](#step-6-service-node-registration)
-    - Step 7 [Check Registration](#step-7-service-node-check)
-    - Step 8 [Unlock Stake](#step-8-unlock-stake) (optional)
+
 - [Express Setup Guide](#express-setup-guide)
 
 ---
