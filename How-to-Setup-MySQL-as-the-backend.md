@@ -48,3 +48,32 @@ From within MySQL prompt
 ```
 DROP USER ‘godbledger’@‘localhost’;
 ```
+
+## Allowing External Connections to MySQL
+
+Setup the user to allow external IP addresses to access
+```
+GRANT ALL PRIVILEGES ON *.* TO 'USERNAME'@'IP' IDENTIFIED BY 'PASSWORD' with grant option;
+FLUSH PRIVILEGES;
+```
+So for our godbledger user it becomes
+```
+GRANT ALL PRIVILEGES ON *.* TO 'godbledger'@'%' IDENTIFIED BY 'password' with grant option;
+```
+
+Then you need to allow external connections to MySQL as a whole. Find the configuration file then find the following line and comment it out in your `my.cnf file`, which usually lives on `/etc/mysql/my.cnf` on Unix/OSX systems. In some cases the location for the file is `/etc/mysql/mysql.conf.d/mysqld.cnf`).
+
+Can also be found using
+```
+sudo find /etc -iname 'mysql*.cnf'
+```
+
+Change line
+```
+bind-address = 127.0.0.1
+```
+
+to
+```
+#bind-address = 127.0.0.1
+```
