@@ -19,7 +19,7 @@ There are several ways to do so:
 
 *Using JSON*
 ```
-$ ledger_cli jsonjournal '{"Payee":"Darcy Financial","Date":"2019-06-30T00:00:00Z","AccountChanges":[{"Name":"Asset:Cash","Description":"Cash is better","Balance":"100"},{"Name":"Revenue:Sales","Description":"Income is good yo","Balance":"-100"}],"Signature":"anythingHereCurrently"}'
+$ ~/godbledger/ledger_cli jsonjournal '{"Payee":"Darcy Financial","Date":"2019-06-30T00:00:00Z","AccountChanges":[{"Name":"Asset:Cash","Description":"Cash is better","Currency":"USD","Balance":"100"},{"Name":"Revenue:Sales","Description":"Income is good yo","Currency":"USD","Balance":"-100"}],"Signature":"anythingHereCurrently"}'
 ```
 
 *Using the Wizard*
