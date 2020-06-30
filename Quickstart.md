@@ -63,3 +63,6 @@ $ ~/godbledger/reporter trialbalance
   Revenue:Sales |                       -1000
                 |
 ```
+
+## Installation Tutorial on Youtube
+https://youtu.be/D8vDRxGn5v8
