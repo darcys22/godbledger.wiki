@@ -1,9 +1,3 @@
----
-id: secure-grpc
-title: Securing your gRPC connections
-sidebar_label: Securing your gRPC connection
----
-
 This section will help advanced users create and setup TLS certificates to allow for secure gRPC connections to the GoDBLedger server.
 
 :::tip Pro-Tip
