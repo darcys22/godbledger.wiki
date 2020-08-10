@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS transactions (
 | brief          | String | Brief description of the transaction, for larger descriptions the description should be saved to transaction_body table                      |
 | poster_user_id | String | Foreign Key referencing the User who posted the transaction, currently GoDBLedger only has a single user "MainUser" which is used by default |
 
+
 **Splits Table**
 
 Splits tie an amount of a commodity to the account in a transaction. Must be linked to a transaction using the `transaction_id` key. The amount is positive for a Debit and negative for a Credit. Its recorded as an integer with the intention to protect against floating point rounding errors, the user should reference the currency table to identify how many decimal points the currency has (Dollars will be recorded as their amounts in cents and the currency reference will have "2" as the number of decimals). 
@@ -36,6 +37,16 @@ CREATE TABLE IF NOT EXISTS splits (
 		PRIMARY KEY(split_id)
 	);
 ```
+| Description    | Type    | Comment                                                                                                                                                                                                          |
+|----------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| split_id       | String  | Unique Identifier, uses github.com/rs/xid                                                                                                                                                                        |
+| split_date     | Date    | transaction date, this is referenced by the GL and will be used by reports such as the profit and loss etc                                                                                                       |
+| description    | String  | Optional brief comment on the split, should be used to differentiate the line items in a transaction if they are different. Most of the overall detail however should be saved into the transaction description  |
+| currency       | String  | References the Currency Table, Also should be a human readable key ie "USD"                                                                                                                                      |
+| amount         | Integer | Positive for Debits, Negative for Credit. Detailing the smallest unit of a currency (Cents) which is then divided by the "Decimals" specified in the currency table.                                             |
+| transaction_id | String  | Foreign Key referencing the transactions table. All splits must reference a transaction                                                                                                                          |
+
+**Accounts Table**
 
 Accounts are the containing entity for transactions
 ```
