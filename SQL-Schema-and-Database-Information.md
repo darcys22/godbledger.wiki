@@ -1,66 +1,107 @@
-The following CREATE TABLE commands show the SQL code from Gnucash which creates a new database. It doesn't show the relations, nor does it show the vast amount of data saved without structure in the Slots table.
+The following CREATE TABLE commands show the SQL code from GoDBLedger which creates a new database.
 
-This [[Media:gnucash_erd.png|Entity-Relationship Diagram]] does.
+Transactions are transfers of commodities between accounts and are the main table to record everything in the financial database. The actual heavy work is starts here with various other tables linking to the transaction. A transaction doesn't contain the recorded amount, that should be recorded in the split table. 
 
-Transactions are transfers of commodities between accounts; if the accounts are for different commodities, then a price is created as the ratio of the quantities in each. Transactions must contain at least two splits, and the credits and debits in the splits must sum to the same amount -- they must balance.
 ```
-CREATE TABLE transactions (
-    guid            CHAR(32) PRIMARY KEY NOT NULL,
-    currency_guid   CHAR(32) NOT NULL,
-    num             text(2048) NOT NULL,
-    post_date       timestamp NOT NULL,
-    enter_date      timestamp NOT NULL,
-    description     text(2048)
-);
+CREATE TABLE IF NOT EXISTS transactions (
+		transaction_id VARCHAR(255) NOT NULL,
+		postdate DATETIME NOT NULL,
+		brief VARCHAR(255),
+		poster_user_id VARCHAR(255),
+		PRIMARY KEY(transaction_id),
+                FOREIGN KEY (poster_user_id) REFERENCES users (user_id) ON DELETE RESTRICT
+	);
 ```
 
-Splits tie an amount of a commodity to a single account in a transaction.
+Splits tie an amount of a commodity to the account in a transaction. Must be linked to a transaction using the `transaction_id` key. The amount is positive for a Debit and negative for a Credit. Its recorded as an integer with the intention to protect against floating point rounding errors, the user should reference the currency table to identify how many decimal points the currency has (Dollars will be recorded as their amounts in cents and the currency reference will have "2" as the number of decimals). 
 ```
-CREATE TABLE splits (
-    guid            CHAR(32) PRIMARY KEY NOT NULL,
-    tx_guid         CHAR(32) NOT NULL,
-    account_guid    CHAR(32) NOT NULL,
-    memo            text(2048) NOT NULL,
-    action          text(2048) NOT NULL,
-    reconcile_state text(1) NOT NULL,
-    reconcile_date  timestamp NOT NULL,
-    value_num       integer NOT NULL,
-    value_denom     integer NOT NULL,
-    quantity_num    integer NOT NULL,
-    quantity_denom  integer NOT NULL,
-    lot_guid        CHAR(32)
-);
+CREATE TABLE IF NOT EXISTS splits (
+		split_id VARCHAR(255) NOT NULL,
+		split_date DATETIME,
+		description VARCHAR(255),
+		currency VARCHAR(255),
+		amount BIGINT,
+		transaction_id VARCHAR(255),
+		FOREIGN KEY(transaction_id) REFERENCES transactions(transaction_id) ON DELETE CASCADE,
+		PRIMARY KEY(split_id)
+	);
 ```
 
 Accounts are the containing entity for transactions
 ```
-CREATE TABLE accounts (
-    guid            CHAR(32) PRIMARY KEY NOT NULL,
-    name            text(2048) NOT NULL,
-    account_type    text(2048) NOT NULL,
-    commodity_guid  CHAR(32) NOT NULL,
-    commodity_scu   integer NOT NULL,
-    non_std_scu     integer NOT NULL,
-    parent_guid     CHAR(32),
-    code            text(2048),
-    description     text(2048),
-    hidden          integer NOT NULL,
-    placeholder     integer NOT NULL
-);
+CREATE TABLE IF NOT EXISTS accounts (
+		account_id VARCHAR(255) NOT NULL,
+		name VARCHAR(255) NOT NULL,
+		PRIMARY KEY(account_id)
+	);
 ```
 
+Linking the splits to the accounts is the split_accounts table. This enables a split to have multiple accounts although the current implementation only utilises a single account per split.
 ```
-CREATE TABLE commodities (
-    guid            CHAR(32) PRIMARY KEY NOT NULL,
-    namespace       text(2048) NOT NULL,
-    mnemonic        text(2048) NOT NULL,
-    fullname        text(2048),
-    cusip           text(2048),
-    fraction        integer NOT NULL,
-    quote_flag      integer NOT NULL,
-    quote_source    text(2048),
-    quote_tz        text(2048)
-);
+CREATE TABLE IF NOT EXISTS split_accounts (
+		id INT AUTO_INCREMENT PRIMARY KEY,
+		split_id VARCHAR(255),
+		account_id VARCHAR(255),
+		FOREIGN KEY(split_id) REFERENCES splits(split_id) ON DELETE CASCADE,
+		FOREIGN KEY(account_id) REFERENCES accounts(account_id) ON DELETE CASCADE
+	);
+```
+
+Currencies describe the type of asset referenced in the splits. Could include any type of commodity (Gold, Shells, Rum). GoDBLedger has built in a few common currencies for ease of use.
+```
+CREATE TABLE IF NOT EXISTS currencies (
+		name VARCHAR(255) NOT NULL,
+		decimals INT NOT NULL,
+		PRIMARY KEY(name)
+	);
+```
+
+Tags are the implementation detail to allow for transactions and accounts to be grouped in a user defined manner. They allow for more complicated analysis and reporting. An example is the "Void" tag that has been implemented by default to allow for transactions to be hidden but not deleted. Ideally accounts would be tagged according to their category in the financials (Asset, Liability etc) which would allow for automatic compiling of financial statements. Additionally transactions would be tagged according to the front end implementation so they can be easily extracted (ie the protocol version).
+
+```
+	CREATE TABLE IF NOT EXISTS tags (
+		tag_id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+		tag_name VARCHAR(100) NOT NULL UNIQUE
+	);
+```
+And the corresponding Many to Many Relationship tables for both transactions and accounts
+```	
+CREATE TABLE IF NOT EXISTS account_tag (
+    account_id VARCHAR(255) NOT NULL,
+    tag_id INTEGER NOT NULL,
+    FOREIGN KEY (account_id) REFERENCES accounts (account_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES tags (tag_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    PRIMARY KEY (account_id, tag_id)
+	);
+CREATE TABLE IF NOT EXISTS transaction_tag (
+    transaction_id VARCHAR(255) NOT NULL,
+    tag_id INTEGER NOT NULL,
+    FOREIGN KEY (transaction_id) REFERENCES transactions (transaction_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (tag_id) REFERENCES tags (tag_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    PRIMARY KEY (transaction_id, tag_id)
+	);
+```
+
+There is a Transactions Body table to allow for larger amounts of data to be recorded on each transaction. Idea is that a transaction should be able to record everything relevant in the description which might include full contracts which are hundreds of pages long.
+
+```
+CREATE TABLE IF NOT EXISTS transactions_body (
+		transaction_id VARCHAR(255) NOT NULL,
+		body TEXT,
+		FOREIGN KEY(transaction_id) REFERENCES transactions(transaction_id) ON DELETE CASCADE
+	);
+```
+
+Finally there is an entities table which is not utilised. Thought being that everything related to the business the database is referring to is stored here, and also would allow for multiple entities to record their data in the same database. 
+```
+CREATE TABLE IF NOT EXISTS entities (
+		entity_id VARCHAR(255) NOT NULL,
+		name VARCHAR(255) NOT NULL,
+		tag VARCHAR(255),
+		type VARCHAR(255),
+		description VARCHAR(255),
+		PRIMARY KEY(entity_id)
+	);`
 ```
 
 '''Note:''' SQLite3 doesn't support date or timestamp data types, so in SQLite3 databases those fields are represented as <tt>CHAR[8]</tt> and <tt>CHAR[14]</tt> respectively.
