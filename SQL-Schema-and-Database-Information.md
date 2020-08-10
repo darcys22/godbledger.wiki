@@ -2,7 +2,7 @@ The following CREATE TABLE commands show the SQL code from GoDBLedger that creat
 
 ### Transactions Table
 
-Transactions are transfers of commodities between accounts and are the main table to record everything in the financial database. The actual heavy work is starts here with various other tables linking to the transaction. A transaction doesn't contain the recorded amount, that should be recorded in the split table. 
+Transactions are transfers of commodities between accounts and are the main table to record everything in the general ledger. The actual heavy work is starts here with various other tables each linking to the transaction. A transaction doesn't contain the recorded amount, that should be recorded in the split table. 
 
 ```
 CREATE TABLE IF NOT EXISTS transactions (
