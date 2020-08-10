@@ -1,4 +1,6 @@
-The following CREATE TABLE commands show the SQL code from GoDBLedger which creates a new database.
+The following CREATE TABLE commands show the SQL code from GoDBLedger that creates the general ledger structure.
+
+**Transactions Table**
 
 Transactions are transfers of commodities between accounts and are the main table to record everything in the financial database. The actual heavy work is starts here with various other tables linking to the transaction. A transaction doesn't contain the recorded amount, that should be recorded in the split table. 
 
@@ -12,6 +14,14 @@ CREATE TABLE IF NOT EXISTS transactions (
                 FOREIGN KEY (poster_user_id) REFERENCES users (user_id) ON DELETE RESTRICT
 	);
 ```
+| Description    | Type   | Comment                                                                                                                                      |
+|----------------|--------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| transaction_id | String | Identifier of the transaction, GoDBLedger uses github.com/rs/xid to generate the identifiers for all transactions                            |
+| postdate       | Date   | Date that the transaction was received by GoDBLedger                                                                                         |
+| brief          | String | Brief description of the transaction, for larger descriptions the description should be saved to transaction_body table                      |
+| poster_user_id | String | Foreign Key referencing the User who posted the transaction, currently GoDBLedger only has a single user "MainUser" which is used by default |
+
+**Splits Table**
 
 Splits tie an amount of a commodity to the account in a transaction. Must be linked to a transaction using the `transaction_id` key. The amount is positive for a Debit and negative for a Credit. Its recorded as an integer with the intention to protect against floating point rounding errors, the user should reference the currency table to identify how many decimal points the currency has (Dollars will be recorded as their amounts in cents and the currency reference will have "2" as the number of decimals). 
 ```
