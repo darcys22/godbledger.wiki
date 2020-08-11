@@ -73,6 +73,13 @@ CREATE TABLE IF NOT EXISTS split_accounts (
 		FOREIGN KEY(account_id) REFERENCES accounts(account_id) ON DELETE CASCADE
 	);
 ```
+| Description | Type    | Comment                                                     |
+|-------------|---------|-------------------------------------------------------------|
+| id          | Integer | Auto generated identifier for the many to many relationship |
+| split_id    | String  | Foreign Key linking to the Splits table                     |
+| account_id  | String  | Foreign Key linking to the Accounts table                   |
+
+### Currencies Table
 
 Currencies describe the type of asset referenced in the splits. Could include any type of commodity (Gold, Shells, Rum). GoDBLedger has built in a few common currencies for ease of use.
 ```
@@ -82,6 +89,12 @@ CREATE TABLE IF NOT EXISTS currencies (
 		PRIMARY KEY(name)
 	);
 ```
+| Description | Type    | Comment                                                                                          |
+|-------------|---------|--------------------------------------------------------------------------------------------------|
+| name        | String  | Unique identifier for the currency, user defined but recommend to follow ISO 4217 Currency Codes |
+| decimals    | Integer | Number of decimals that the currency uses (USD = 2 decimals, BTC = 8 decimals)                   |
+
+### Tags Table
 
 Tags are the implementation detail to allow for transactions and accounts to be grouped in a user defined manner. They allow for more complicated analysis and reporting. An example is the "Void" tag that has been implemented by default to allow for transactions to be hidden but not deleted. Ideally accounts would be tagged according to their category in the financials (Asset, Liability etc) which would allow for automatic compiling of financial statements. Additionally transactions would be tagged according to the front end implementation so they can be easily extracted (ie the protocol version).
 
@@ -91,6 +104,11 @@ Tags are the implementation detail to allow for transactions and accounts to be 
 		tag_name VARCHAR(100) NOT NULL UNIQUE
 	);
 ```
+| Description | Type    | Comment                                                                                                                                         |
+|-------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| tag_id      | Integer | Auto generated identifier for the Tag                                                                                                           |
+| tag_name    | String  | User defined Tag, ideally used to filter transactions and accounts. For example GoDBLedger automatically excludes transactions tagged as "Void" |
+
 And the corresponding Many to Many Relationship tables for both transactions and accounts
 ```	
 CREATE TABLE IF NOT EXISTS account_tag (
