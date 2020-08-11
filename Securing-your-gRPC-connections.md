@@ -3,6 +3,7 @@ This section will help advanced users create and setup TLS certificates to allow
 :::tip Pro-Tip
 The only practical use for using secure gRPC is in the case of connecting a server that is being hosted remotely. For configurations in which the server and client reside on the same host system, these steps are not required nor recommended.
 :::
+
 GoDBLedger, by default, hosts a gRPC server on host `127.0.0.1` and port 50051, allowing any other process, such as a client, to establish an insecure connection on that port. The server can also allow for secure, TLS connections if ran with the `--tls-cert=/path/to/cert.pem` and `--tls-key=/path/to/cert.key` flags, ensuring all connections via gRPC are secured. 
 
 A client will attempt to connect to a server by default with an insecure connection, but can be a secure TLS connection by using a `--tls-cert=/path/to/cert.pem` flag, utilising either a server pem certificate or a `ca.cert` certificate authority file. Assuming a TLS certificate has already been set up with a trusted authority for your server, use the commands below to launch the server and client. Otherwise, review the following section on creating your own self-signed certificates.
@@ -13,7 +14,7 @@ To use secure gRPC with GoDBLedger:
 ./godbledger --tls-cert=server.pem --tls-key=server.key
 ```
 
-and to use secure gRPC with a validator:
+and to use secure gRPC on ledger_cli:
 
 ```text
 ./ledger_cli --tls-cert=server.pem
@@ -32,8 +33,6 @@ This will generate an output like so:
 ```
 
 ## Generating self-signed TLS certificates
-
-  > **NOTICE:** Creating a self-signed certificate is fine for simple TLS connections, though if the deployment will see public usage, it is always recommended to obtain valid certificates from a trusted certificate authority instead.
 
 1. Install [openssl](https://www.openssl.org/) for your operating system. 
 
