@@ -56,7 +56,13 @@ CREATE TABLE IF NOT EXISTS accounts (
 		PRIMARY KEY(account_id)
 	);
 ```
+| Description | Type   | Comment                                 |
+|-------------|--------|-----------------------------------------|
+| account_id  | String | User defined identifier for the account |
+| name        | String | Display name of the account             |
 
+
+### Split Accounts Table
 Linking the splits to the accounts is the split_accounts table. This enables a split to have multiple accounts although the current implementation only utilises a single account per split.
 ```
 CREATE TABLE IF NOT EXISTS split_accounts (
