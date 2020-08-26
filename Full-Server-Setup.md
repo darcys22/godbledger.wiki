@@ -1,4 +1,4 @@
-# Full Guide on Setting up a Full Server
+# Guide on Setting up a Full Server
 
 This document will tell you exactly how to set up and operate a full server. This document was written with non-developers in mind, so people new to linux or command line operations should be able to follow along without any trouble. 
 
@@ -13,8 +13,6 @@ You can of course run the GoDBLedger software on any operating system that you c
     - Step 3 [Download Binaries](#step-3-download-binaries)
     - Step 4 [Service File](#step-4-loki-launcher-as-a-system-service)
 
-- [Express Setup Guide](#express-setup-guide)
-
 ---
 
 ## Overview
@@ -23,13 +21,13 @@ For now, all you need to know is that:
 
 -   A server running GoDBLedger will allow various software, app and scripts to communicate financial transactions to it. 
 
--   The methods of communication a GRPC endpoint
+-   The method of communication is a GRPC endpoint
 
 -   GoDBLedger will take double entry bookeeping transactions and save them into a database of your choosing. SQLite and MySQL are built in automatically and can be linked immediately.
 
 -   Viewing the recorded transactions is primarily intended to be done via the database. GoDBLedger by itself only contains minimal features to view the data. It does however come with a `reporter` executable that will execute some prebuilt SQL commands so you can view transactions as expected (Trial Balance and General Ledgers directly from SQL!!)
 
-It is also worth noting that from a usability point of view, the "Front End" apps that would be the primary method for humans to physically input their financial data are yet to be developed. A few basic scripts and apps have been created to allow for initial usage by the creators but these currently are very basic. Right now it is not possible to run a full financial system that can keep up with all the functions that a business would require. This is very much intended for the future! But right now its usability is limited to how well you can spin up a script that can communicate with a GRPC Endpoint. If this is not you right now I apologise, working as hard as possible to get this usable for business owners and accountants and not just developers.
+It is also worth noting that from a usability point of view, the "Front End" apps that would be the primary method for humans to physically input their financial data are yet to be developed. A few basic scripts and apps have been created to allow for initial usage by the creators but these are very basic. Right now it is not possible to run a full financial system that can keep up with all the functions that a business would require. However this is very much intended for the future! But right now its usability is limited to how well you can spin up a script that can communicate with a GRPC Endpoint. If this is not you right now I apologise, working as hard as possible to get this usable for business owners and accountants and not just developers.
 
 ---
 
@@ -44,7 +42,7 @@ Righto! Let’s get started. The eventual end goal of GoDBLedger is for a digita
 
 Right now its likely to be run on a spare computer you have at home. This is very much the best option right now as the endpoints are not secured. Eventually this will be protected with signed transactions and authentication but while we are alpha you definitely want to restrict access to the server to those on your local network
 
-When selecting your operating system, choose Ubuntu 18.04 64 bit or Ubuntu 19.04 64 bit if you want to follow this guide. If you feel more confident or wish to run your server on another distribution or operating system, the commands in this guide will still apply.
+When selecting your operating system, choose Ubuntu 18.04 64 bit or Ubuntu 20.04 64 bit if you want to follow this guide. If you feel more confident or wish to run your server on another distribution or operating system, the commands in this guide will still apply.
 
 ---
 
@@ -80,9 +78,6 @@ Once that’s done, run the following two commands to give our new account admin
 
 ```
 usermod -aG sudo godbledger
-```
-
-```
 sudo su - godbledger
 ```
 
@@ -149,7 +144,7 @@ ln -s godbledger-linux-x64-v0.3.0 godbledger
 ```
 #### 3.4 - Copy the binaries to /usr/local
 
-Copy the contents of the build output to the usr/local/godbledger directory where we will run GoDBLedger as a service.
+Copy the contents of the archive to the usr/local/godbledger directory where we will run GoDBLedger as a service.
 ```
 sudo cp -a ~/godbledger/. /usr/local/godbledger
 ```
@@ -226,6 +221,7 @@ Then reboot your system to check if the service file is working correctly.
 ```
 sudo reboot
 ```
+
 #### 4.3 (Optional) - Testing with a transaction from the command line
 
 Log back into your server and run the following command:
