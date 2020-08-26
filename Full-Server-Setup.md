@@ -187,6 +187,20 @@ If you chose a username other than `godbledger` then change godbledger in the `U
 
 Once completed, save the file and quit nano: `CTRL+X -> Y -> ENTER`.
 
+#### 4.2 (Optional) - Initialise GoDBLedger and choose database 
+
+If you simply want to run SQLite3 as the backend you can run 
+```
+~/godbledger/godbledger init
+```
+
+If you want to run MySQL Backend follow steps in this guide here to setup MySQL Server
+
+Then run the init with the mysql parameter, and set the connection string
+```
+~/godbledger/godbledger init -m
+```
+
 #### 4.3 - Enabling the Service File
 
 Reload systemd to reflect the changes.
@@ -212,6 +226,7 @@ Then reboot your system to check if the service file is working correctly.
 ```
 sudo reboot
 ```
+#### 4.3 (Optional) - Testing with a transaction from the command line
 
 Log back into your server and run the following command:
 
