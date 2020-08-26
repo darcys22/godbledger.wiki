@@ -134,7 +134,7 @@ We will download the binaries by running the following command:
 wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-linux-x64-v0.3.0.tar.gz
 ```
 
-#### 3.2 - Unzip the binaries to the home director
+#### 3.2 - Unzip the binaries to the home directory
 
 To unzip run the following command:
 
@@ -232,7 +232,7 @@ Well done! You're server is now setup.
 
 |         Name              |               Directory              |
 |:-------------------------:|:------------------------------------:|
-|    Godbledger Binaries    |            `/opt/godbledger`         |
+|    Godbledger Binaries    |     `/usr/local/godbledger/`         |
 |       Config Files        |         `/home/<user>/.ledger`       |
 |      SQLite Database      |  `/home/<user>/.ledger/ledgerdata/`  |
   
