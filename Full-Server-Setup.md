@@ -1,6 +1,3 @@
-!!!! Incomplete (TODO: Sean)
-
-
 # Full Guide on Setting up a Full Server
 
 This document will tell you exactly how to set up and operate a full server. This document was written with non-developers in mind, so people new to linux or command line operations should be able to follow along without any trouble. 
@@ -137,7 +134,7 @@ We will download the binaries by running the following command:
 wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-linux-x64-v0.3.0.tar.gz
 ```
 
-#### 3.2 - Unzip the binaries to blah
+#### 3.2 - Unzip the binaries to the home director
 
 To unzip run the following command:
 
@@ -231,39 +228,6 @@ Well done! You're server is now setup.
 
 ---
 
-#### Updating your Binaries
-
-> IMPORTANT: Please check the [important changes](#important-changes) section at the top of this page to see the changes before running your updates.
-
-When new binaries are out we need to log into our server as the <user> which we initially set up our GoDBLedger server on.
-
-Run the following command to update our binaries:
-
-```
-something
-```
-
-Stop our godbledger.service file:
-
-```
-sudo systemctl stop godbledger.service
-```
-
-Then run the following command to download the new binaries:
-
-Start godbledger.service again:
-
-```
-sudo systemctl start godbledger.service
-```
-
-If you are running godbledger as a service you can now reboot your computer and the new binaries will be used.
-
-```
-sudo reboot
-```
----
-
 ### Default Directories for GoDBLedger Files
 
 |         Name              |               Directory              |
@@ -273,9 +237,6 @@ sudo reboot
 |      SQLite Database      |  `/home/<user>/.ledger/ledgerdata/`  |
   
 ---
-
-### Express Setup Guide
-TODO
 
 If you can improve this guide, please submit a pull request. 
 
