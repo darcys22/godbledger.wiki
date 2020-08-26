@@ -134,7 +134,7 @@ Alright, good to go. Our server is now set up, up to date, and is not running as
 We will download the binaries by running the following command:
 
 ```
-wget ...
+wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-linux-x64-v0.3.0.tar.gz
 ```
 
 #### 3.2 - Unzip the binaries to blah
@@ -142,11 +142,26 @@ wget ...
 To unzip run the following command:
 
 ```
+tar -xvzf godbledger-linux-x64-v0.3.0.tar.gz 
 ```
 
-#### 4.2 - Creating the Service File
+#### 3.3 - Create a Symbolic Link to the folder
+```
+cd ~
+ln -s godbledger-linux-x64-v0.3.0 godbledger
+```
+#### 3.4 - Copy the binaries to /usr/local
 
-To create our lokid.service file run the following command:
+Copy the contents of the build output to the usr/local/godbledger directory where we will run GoDBLedger as a service.
+```
+sudo cp -a ~/godbledger/. /usr/local/godbledger
+```
+
+    Note: You will need to do this step each time you pull latest code and build a new version of the GoDBLedger binary.
+
+#### 4.1 - Creating the Service File
+
+To create our godbledger.service file run the following command:
 
 ```
 sudo nano /etc/systemd/system/godbledger.service
@@ -164,8 +179,7 @@ After=network-online.target
 [Service]
 Type=simple
 User=godbledger
-ExecStart=/opt/godbledger/godbledger 
-Restart=always
+ExecStart=/usr/local/godbledger/godbledger 
 RestartSec=30s
 
 [Install]
@@ -178,16 +192,22 @@ Once completed, save the file and quit nano: `CTRL+X -> Y -> ENTER`.
 
 #### 4.3 - Enabling the Service File
 
+Reload systemd to reflect the changes.
+```
+sudo systemctl daemon-reload
+```
+
+Start the service and check to make sure it’s running correctly.
+
+```
+sudo systemctl start godbledger.service
+sudo systemctl status godbledger.service
+```
+
 Enable godbledger.service so that it starts automatically upon boot:
 
 ```
 sudo systemctl enable godbledger.service
-```
-
-Start godbledger.service:
-
-```
-sudo systemctl start godbledger.service
 ```
 
 Then reboot your system to check if the service file is working correctly.
@@ -199,13 +219,14 @@ sudo reboot
 Log back into your server and run the following command:
 
 ```
-Something
+~/godbledger/ledger_cli single
 ```
 
-The terminal should output something similar to:
+To view this transaction run
 ```
-Something
+~/godbledger/reporter trialbalance
 ```
+
 Well done! You're server is now setup. 
 
 ---
