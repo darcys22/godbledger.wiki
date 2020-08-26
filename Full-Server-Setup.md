@@ -115,13 +115,8 @@ Once we have logged in correctly to the server for the first time, the server ma
 We should update our package lists, the below command downloads the package lists from the repositories and "updates" them to get information on the newest versions of packages and their dependencies. It will do this for all repositories and PPAs.
 
 ```
-sudo apt update
-```
-
-You will notice a bunch of package lists were downloaded, once this is complete run the below command to fetch new versions of any packages we currently have installed on the system.
-
-```
-sudo apt upgrade
+sudo apt update && sudo apt upgrade
+sudo apt dist-upgrade && sudo apt autoremove
 ```
 
 You will be prompted to authorise the use of disk space, type `y` and enter to authorise.
