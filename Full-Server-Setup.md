@@ -126,7 +126,7 @@ Alright, good to go. Our server is now set up, up to date, and is not running as
 We will download the binaries by running the following command:
 
 ```
-wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-linux-x64-v0.3.0.tar.gz
+wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-linux-x64-v0.4.0.tar.gz
 ```
 
 #### 3.2 - Unzip the binaries to the home directory
@@ -134,13 +134,13 @@ wget https://github.com/darcys22/godbledger/releases/download/v0.3.0/godbledger-
 To unzip run the following command:
 
 ```
-tar -xvzf godbledger-linux-x64-v0.3.0.tar.gz 
+tar -xvzf godbledger-linux-x64-v0.4.0.tar.gz 
 ```
 
 #### 3.3 - Create a Symbolic Link to the folder
 ```
 cd ~
-ln -s godbledger-linux-x64-v0.3.0 godbledger
+ln -s godbledger-linux-x64-v0.4.0 godbledger
 ```
 #### 3.4 - Copy the binaries to /usr/local
 
