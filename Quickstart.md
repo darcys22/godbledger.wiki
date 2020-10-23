@@ -2,8 +2,8 @@ On Ubuntu 18.04
 
 **Download the latest release and run the server**
 ```
-$ wget https://github.com/darcys22/godbledger/releases/download/v0.4.0/godbledger-linux-x64-v0.4.0.tar.gz
-$ tar -xvzf godbledger-linux-x64-v0.4.0.tar.gz 
+$ wget https://github.com/darcys22/godbledger/releases/download/v0.5.0/godbledger-linux-x64-v0.5.0.tar.gz
+$ tar -xvzf godbledger-linux-x64-v0.5.0.tar.gz 
 $ cd ~
 $ ln -s godbledger-linux-x64-v0.4.0 godbledger
 
