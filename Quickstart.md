@@ -19,7 +19,7 @@ There are several ways to do so:
 
 *Using JSON*
 ```
-$ ~/godbledger/ledger_cli jsonjournal '{"Payee":"Darcy Financial","Date":"2019-06-30T00:00:00Z","AccountChanges":[{"Name":"Asset:Cash","Description":"Cash is better","Currency":"USD","Balance":"100"},{"Name":"Revenue:Sales","Description":"Income is good yo","Currency":"USD","Balance":"-100"}],"Signature":"anythingHereCurrently"}'
+$ ~/godbledger/ledger_cli jsonjournal '{"Payee":"Darcy Financial","Date":"2019-06-30T00:00:00Z","AccountChanges":[{"Name":"Asset:Cash","Description":"Cash is better","Currency":"USD","Balance":"100"},{"Name":"Revenue:Sales","Description":"Income is good yo","Currency":"USD","Balance":"-100"}]}'
 ```
 
 *Using the Wizard*
@@ -48,7 +48,7 @@ Would you like to enter more line items? (n to stop): n
  Income is good yo
  -1000/1} {Asset:Cash
  Cash is better
- 1000/1}] stuff}
+ 1000/1}]}
 ```
 This will send an example transaction to the server. If all goes well you should have a transaction in your database now for 1000 income and increasing the cash account also by 1000
 
