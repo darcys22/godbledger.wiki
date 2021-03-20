@@ -87,7 +87,8 @@ The config file is by default written to ~/.ledger/config.toml
 And the following params should be updated:
 
 ```
-DatabaseType = "mysql"		DatabaseLocation = "godbledger:password@tcp(127.0.0.1:3306)/ledger"
+DatabaseType = "mysql"
+DatabaseLocation = "godbledger:password@tcp(127.0.0.1:3306)/ledger"
 ```
 
 Where the user is godbledger and password is password
