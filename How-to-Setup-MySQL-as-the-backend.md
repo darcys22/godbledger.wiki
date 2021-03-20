@@ -91,4 +91,4 @@ DatabaseType = "mysql"
 DatabaseLocation = "godbledger:password@tcp(127.0.0.1:3306)/ledger"
 ```
 
-Where the user is godbledger and password is password
+Where the mysql username is godbledger and password is password
