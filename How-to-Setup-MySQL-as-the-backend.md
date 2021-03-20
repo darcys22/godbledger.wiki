@@ -77,3 +77,17 @@ to
 ```
 #bind-address = 127.0.0.1
 ```
+
+## Configuring the database in GoDBLedger
+
+The config file for godbledger defaults to using sqlite3 as the backend database. This needs to be modified to mysql and the mysql credentials need to be added to database location so the server knows how to communicate to mysql.
+
+The config file is by default written to ~/.ledger/config.toml
+
+And the following params should be updated:
+
+```
+DatabaseType = "mysql"		DatabaseLocation = "godbledger:password@tcp(127.0.0.1:3306)/ledger"
+```
+
+Where the user is godbledger and password is password
