@@ -1,5 +1,5 @@
 ## Setting up MySQL
-On Ubuntu 18.04
+On Ubuntu 20.04
 
 ### Install
 This will allow you to login to the root with `sudo mysql`
@@ -64,7 +64,7 @@ FLUSH PRIVILEGES;
 ```
 So for our godbledger user it becomes
 ```
-GRANT ALL PRIVILEGES ON *.* TO 'godbledger'@'0.0.0.0';
+GRANT ALL PRIVILEGES ON *.* TO 'godbledger'@'localhost';
 ```
 
 Then you need to allow external connections to MySQL as a whole. Find the configuration file then find the following line and comment it out in your `my.cnf file`, which usually lives on `/etc/mysql/my.cnf` on Unix/OSX systems. In some cases the location for the file is `/etc/mysql/mysql.conf.d/mysqld.cnf`).
