@@ -31,6 +31,12 @@ This will create the following user:
 **User:** godbledger
 **Pass:** password
 
+If you get a low password strength warning this can be disabled with 
+```
+mysql> SET GLOBAL validate_password.policy = 0;
+```
+Obviously its preferable to have a stronger password than 'password' but this is what i have been doing for testing purposes
+
 Grant the GoDBLedger user rights to databases & logins etc
 ```
 GRANT ALL PRIVILEGES ON * . * TO 'godbledger'@'localhost';
