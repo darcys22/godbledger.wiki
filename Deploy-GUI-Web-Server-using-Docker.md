@@ -23,6 +23,8 @@ sed -i 's/protocol = http/protocol = https/g' ~/godbledger-web/conf/defaults.ini
 Make both repos using docker:
 ```
 cd godbledger
+## Make sure you are on correct branch. Master for stable. Dev for unstable
+git checkout dev
 make docker-build
 cd ../godbledger-web
 make docker-build
