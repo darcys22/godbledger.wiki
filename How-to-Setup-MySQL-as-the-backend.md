@@ -84,6 +84,13 @@ to
 #bind-address = 127.0.0.1
 ```
 
+### Connecting to a remote mysql server
+```
+mysql -u godbledger -ppassword -hplay.godbledger.com ledger
+```
+
+Will connect to a running mysql server at `play.godbledger.com`
+
 ## Configuring the database in GoDBLedger
 
 The config file for godbledger defaults to using sqlite3 as the backend database. This needs to be modified to mysql and the mysql credentials need to be added to database location so the server knows how to communicate to mysql.
