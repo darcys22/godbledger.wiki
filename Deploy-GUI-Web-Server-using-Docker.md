@@ -35,5 +35,10 @@ Then from the godbledger-web folder run the docker container with
 make docker-start
 ```
 
+### Connect metabase using docker to godbledger ###
+```
+docker run --name metabase -e MB_JETTY_HOST=0.0.0.0 -p 3000:3000 --network=godbledger-web_default metabase/metabase
+```
+
 
 
